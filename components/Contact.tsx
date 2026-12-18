@@ -2,6 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { Reveal, Stagger, StaggerItem } from "./Motion";
 import { EmailLink, PhoneActions } from "./ContactLinks";
+import MapEmbed from "./MapEmbed";
 import { site } from "@/lib/site";
 
 const items = [
@@ -47,13 +48,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal direction="left" distance={50} delay={0.2} className="min-h-[320px] overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-          <iframe
-            title="Locația GANA F&A pe hartă"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
-            className="h-full min-h-[320px] w-full grayscale-[30%]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          <MapEmbed />
         </Reveal>
       </div>
     </section>

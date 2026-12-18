@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
+import CookieConsent from "@/components/CookieConsent";
 import { MotionProvider } from "@/components/Motion";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="overflow-x-clip">{children}</main>
           <Footer />
           <MobileBar />
+          <CookieConsent />
         </MotionProvider>
         <Analytics />
       </body>

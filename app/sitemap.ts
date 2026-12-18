@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/solicita-oferta", priority: 0.9, updated: "2026-12-18" },
     { path: "/politica-confidentialitate", priority: 0.3, updated: "2026-12-18" },
     { path: "/termeni-si-conditii", priority: 0.3, updated: "2026-12-18" },
+    { path: "/politica-cookies", priority: 0.2, updated: "2026-12-18" },
   ];
   return pages.map((p) => ({
     url: `${site.url}${p.path}`,

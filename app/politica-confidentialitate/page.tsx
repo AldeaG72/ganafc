@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Politica() {
   const c = site.company;
   return (
-    <LegalPage eyebrow="GDPR" title="Politica de confidențialitate" updated="28 octombrie 2026">
+    <LegalPage eyebrow="GDPR" title="Politica de confidențialitate" updated="18 decembrie 2026">
       <p>
         Această politică explică modul în care <strong>{c.name}</strong> („GANA F&amp;A”, „noi”) colectează și
         prelucrează datele cu caracter personal ale persoanelor care vizitează site-ul{" "}
@@ -57,6 +57,13 @@ export default function Politica() {
         cookie-uri, nu creează profiluri și nu permite identificarea vizitatorilor; datele sunt agregate și anonime.
       </p>
       <p>
+        <strong>Google Analytics:</strong> doar dacă vă exprimați acordul în bannerul de cookie-uri, folosim Google
+        Analytics 4 pentru statistici despre cum este folosit site-ul (pagini vizitate, sursa vizitelor, tipul
+        dispozitivului, trimiterea formularului și apăsarea linkurilor de contact). Adresa IP este anonimizată.
+        Detalii în <Link href="/politica-cookies">Politica de cookie-uri</Link>. Vă puteți retrage acordul oricând,
+        din „Setări cookie-uri”, în subsolul site-ului.
+      </p>
+      <p>
         Site-ul nu folosește cookie-uri de marketing și nu urmărește comportamentul vizitatorilor în scop
         publicitar.
       </p>
@@ -67,6 +74,10 @@ export default function Politica() {
           <strong>Răspunsul la solicitarea de ofertă și comunicarea ulterioară</strong>, pe baza demersurilor
           făcute la cererea dumneavoastră înainte de încheierea unui contract (art. 6 alin. (1) lit. b GDPR) și a
           consimțământului exprimat în formular (art. 6 alin. (1) lit. a GDPR).
+        </li>
+        <li>
+          <strong>Statistici de vizitare cu Google Analytics</strong>, pe baza consimțământului exprimat în bannerul
+          de cookie-uri (art. 6 alin. (1) lit. a GDPR).
         </li>
         <li>
           <strong>Funcționarea și securitatea site-ului</strong>, inclusiv prevenirea abuzurilor și a mesajelor
@@ -87,7 +98,8 @@ export default function Politica() {
       <ul>
         <li>Vercel Inc. – găzduirea site-ului și statisticile anonime de vizitare;</li>
         <li>Resend – transmiterea emailurilor generate de formularul de ofertă;</li>
-        <li>Google (Google Workspace) – serviciul de email al firmei.</li>
+        <li>Google (Google Workspace) – serviciul de email al firmei;</li>
+        <li>Google Ireland Ltd. (Google Analytics) – statistici de vizitare, doar cu acordul dumneavoastră.</li>
       </ul>
       <p>
         Unii dintre acești furnizori pot prelucra date în afara Spațiului Economic European (de exemplu, în

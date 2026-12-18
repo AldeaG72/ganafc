@@ -31,6 +31,8 @@ export const site = {
   mapQuery: company.street ? `${company.street}, Sector 4, București` : company.city,
   hours: "Luni – Vineri: 09:00 – 18:00",
   url: "https://ganaaccounting.ro",
+  // ID-ul Google Analytics 4 (G-XXXXXXXXXX). Cât timp e gol, GA și bannerul de cookie-uri nu apar.
+  gaId: "",
   company,
   legal: [company.name, company.cui && `CUI ${company.cui}`, company.regCom && `Reg. Com. ${company.regCom}`].filter(Boolean).join(" · "),
 };

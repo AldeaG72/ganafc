@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { quoteOptions, type QuoteOption } from "@/lib/services";
 import { quoteSchema } from "@/lib/schema";
+import { track } from "@/lib/consent";
 import Icon from "./Icon";
 
 type Errors = Partial<Record<string, string>>;
@@ -78,6 +79,7 @@ export default function QuoteForm({ defaultService }: { defaultService?: QuoteOp
         throw new Error(json.message || "A apărut o eroare. Vă rugăm încercați din nou.");
       }
       setStatus("success");
+      track("generate_lead", { serviciu: parsed.data.serviciu });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "A apărut o eroare.");

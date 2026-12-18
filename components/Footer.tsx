@@ -3,6 +3,7 @@ import Logo from "./Logo";
 import { EmailLink, PhoneActions } from "./ContactLinks";
 import { ceccar, legalBadges, site, social } from "@/lib/site";
 import { services } from "@/lib/services";
+import CookieSettingsLink from "./CookieSettingsLink";
 
 const socialIcons: Record<(typeof social)[number]["name"], React.ReactNode> = {
   Instagram: (
@@ -23,6 +24,7 @@ const socialIcons: Record<(typeof social)[number]["name"], React.ReactNode> = {
 const legalLinks = [
   { href: "/politica-confidentialitate", label: "Politica de confidențialitate" },
   { href: "/termeni-si-conditii", label: "Termeni și condiții" },
+  { href: "/politica-cookies", label: "Politica de cookie-uri" },
   { href: "https://anpc.ro/", label: "ANPC", external: true },
 ];
 
@@ -146,13 +148,14 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.legal}</p>
-          <p className="flex gap-4">
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/politica-confidentialitate" className="inline-block py-2 hover:text-gold-300">
               Confidențialitate
             </Link>
             <Link href="/termeni-si-conditii" className="inline-block py-2 hover:text-gold-300">
               Termeni și condiții
             </Link>
+            {site.gaId && <CookieSettingsLink className="hover:text-gold-300" />}
           </p>
         </div>
       </div>
