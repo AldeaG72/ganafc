@@ -40,15 +40,15 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 text-sm font-semibold">
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-0 pt-4 text-sm font-semibold">
                 <Link
                   href={`/servicii/${s.slug}`}
-                  className="inline-flex items-center gap-2 text-navy-900 hover:text-gold-600"
+                  className="inline-flex min-h-11 items-center gap-2 text-navy-900 hover:text-gold-600"
                 >
                   Detalii despre {s.title.split(" (")[0].toLowerCase()}
                   <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1" />
                 </Link>
-                <Link href={`/solicita-oferta?serviciu=${s.slug}`} className="text-gold-600 hover:text-navy-900">
+                <Link href={`/solicita-oferta?serviciu=${s.slug}`} className="inline-flex min-h-11 items-center text-gold-600 hover:text-navy-900">
                   Cere ofertă
                 </Link>
               </div>

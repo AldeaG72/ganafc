@@ -143,11 +143,11 @@ export default function QuoteForm({ defaultService }: { defaultService?: QuoteOp
         </Field>
         </div>
         <div className="sm:col-span-2">
-          <Field id="mesaj" label="Mesajul dumneavoastră" required error={errors.mesaj}>
+          <Field id="mesaj" label="Mesajul dumneavoastră (opțional)" error={errors.mesaj}>
             <textarea
               id="mesaj"
               name="mesaj"
-              rows={6}
+              rows={5}
               placeholder="Descrieți pe scurt activitatea firmei, numărul de angajați, volumul aproximativ de documente lunar…"
               className={inputCls}
               {...err("mesaj")}

@@ -14,19 +14,13 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 const pill =
-  "inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-white/90 transition hover:border-gold-400 hover:bg-gold-500 hover:text-navy-950";
+  "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-white/20 px-3.5 py-2 text-xs font-semibold text-white/90 transition hover:border-gold-400 hover:bg-gold-500 hover:text-navy-950";
 
 // Numărul de telefon cu două acțiuni: WhatsApp (cu mesaj de început) și apel telefonic.
 export function PhoneActions({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex flex-col gap-2">
-      <a
-        href={site.whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-medium hover:text-gold-300"
-        title="Scrie-ne pe WhatsApp"
-      >
+      <a href={site.phoneHref} className="inline-block py-1 font-medium hover:text-gold-300" title={`Sună la ${site.phone}`}>
         {site.phone}
       </a>
       <span className="flex flex-wrap gap-2">

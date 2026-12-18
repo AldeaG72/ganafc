@@ -94,7 +94,7 @@ export default async function ServicePage({ params }: Props) {
             ))}
           </div>
           <div className="fade-up mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.3s" }}>
-            <Link href={`/solicita-oferta?serviciu=${page.slug}`} className="btn-gold btn-shine group">
+            <Link href={`/solicita-oferta?serviciu=${page.slug}`} className="btn-gold group">
               Cere ofertă pentru {shortTitle.toLowerCase()}
               <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>

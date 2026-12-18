@@ -1,6 +1,7 @@
 // Opțiunile din formularul de ofertă.
 export const quoteOptions = [
   "Contabilitate și fiscalitate",
+  "Consultanță fiscală",
   "Resurse umane",
   "Salarizare",
   "Pachet integrat complet",
@@ -35,7 +36,7 @@ export const services: Service[] = [
   },
   {
     slug: "consultanta-fiscala",
-    title: "Consultanță Fiscală",
+    title: "Consultanță fiscală",
     description:
       "Te ajutăm să iei decizii fiscale informate, să optimizezi legal taxele și să eviți riscurile la control.",
     points: [
@@ -44,12 +45,12 @@ export const services: Service[] = [
       "Analiza tranzacțiilor și a contractelor",
       "Actualizări legislative pe înțelesul tău",
     ],
-    quoteOption: "Contabilitate și fiscalitate",
+    quoteOption: "Consultanță fiscală",
     icon: "scale",
   },
   {
     slug: "resurse-umane",
-    title: "Resurse Umane (HR)",
+    title: "Resurse umane (HR)",
     description:
       "Administrăm complet relația de muncă cu angajații, conform Codului Muncii și legislației în vigoare.",
     points: [

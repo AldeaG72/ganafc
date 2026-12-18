@@ -56,10 +56,10 @@ export default function Footer() {
         </div>
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Servicii</h3>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-3 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/servicii/${s.slug}`} className="hover:text-gold-300">
+                <Link href={`/servicii/${s.slug}`} className="inline-block py-2 hover:text-gold-300">
                   {s.title}
                 </Link>
               </li>
@@ -68,12 +68,12 @@ export default function Footer() {
         </div>
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Contact</h3>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-3 text-sm">
             <li>
               <PhoneActions compact />
             </li>
             <li>
-              <EmailLink className="hover:text-gold-300" />
+              <EmailLink className="inline-block py-2 hover:text-gold-300" />
             </li>
             <li>{site.address}</li>
             <li>{site.hours}</li>
@@ -81,15 +81,15 @@ export default function Footer() {
         </div>
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Informații legale</h3>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-3 text-sm">
             {legalLinks.map((l) => (
               <li key={l.href}>
                 {l.external ? (
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-gold-300">
                     {l.label}
                   </a>
                 ) : (
-                  <Link href={l.href} className="hover:text-gold-300">
+                  <Link href={l.href} className="inline-block py-2 hover:text-gold-300">
                     {l.label}
                   </Link>
                 )}
@@ -145,10 +145,10 @@ export default function Footer() {
         <div className="container-x flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.legal}</p>
           <p className="flex gap-4">
-            <Link href="/politica-confidentialitate" className="hover:text-gold-300">
+            <Link href="/politica-confidentialitate" className="inline-block py-2 hover:text-gold-300">
               Confidențialitate
             </Link>
-            <Link href="/termeni-si-conditii" className="hover:text-gold-300">
+            <Link href="/termeni-si-conditii" className="inline-block py-2 hover:text-gold-300">
               Termeni și condiții
             </Link>
           </p>

@@ -14,9 +14,8 @@ function layout(title: string, body: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F6F1;padding:24px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;">
-<tr><td style="background:${NAVY};padding:24px 32px;">
-  <span style="font-family:Georgia,serif;font-size:22px;font-weight:bold;color:#ffffff;">GANA <span style="color:${GOLD};">F&amp;A</span></span><br>
-  <span style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ffffffa0;">Finance &amp; Accounting</span>
+<tr><td style="background:#ffffff;padding:24px 32px 18px;border-bottom:3px solid ${GOLD};">
+  <img src="${site.url}/semnatura-gana.png" width="180" height="51" alt="GANA Finance &amp; Accounting" style="display:block;border:0;height:auto;">
 </td></tr>
 <tr><td style="padding:32px;font-size:15px;line-height:1.6;">${body}</td></tr>
 <tr><td style="background:#F8F6F1;padding:20px 32px;font-size:12px;color:#5b6577;">
@@ -43,8 +42,12 @@ ${rows
   )
   .join("")}
 </table>
-<p style="margin:16px 0 6px;color:#5b6577;font-size:13px;">Mesaj</p>
-<div style="background:#F8F6F1;border-left:3px solid ${GOLD};padding:12px 16px;white-space:pre-wrap;">${esc(d.mesaj)}</div>`;
+${
+  d.mesaj
+    ? `<p style="margin:16px 0 6px;color:#5b6577;font-size:13px;">Mesaj</p>
+<div style="background:#F8F6F1;border-left:3px solid ${GOLD};padding:12px 16px;white-space:pre-wrap;">${esc(d.mesaj)}</div>`
+    : ""
+}`;
 }
 
 export function companyEmail(d: QuoteInput) {
@@ -66,7 +69,7 @@ CUI firmă: ${d.cui || "-"}
 Serviciu: ${d.serviciu}
 
 Mesaj:
-${d.mesaj}`;
+${d.mesaj || "-"}`;
   return { subject, html, text };
 }
 

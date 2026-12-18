@@ -42,11 +42,12 @@ export function Reveal({
 }) {
   return (
     <motion.div
+      data-reveal
       className={className}
-      initial={{ opacity: 0, filter: "blur(6px)", ...offset(direction, distance) }}
-      whileInView={{ opacity: 1, filter: "blur(0px)", x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
+      initial={{ opacity: 0, ...offset(direction, Math.min(distance, 24)) }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, delay: Math.min(delay, 0.15), ease: EASE }}
     >
       {children}
     </motion.div>
@@ -55,12 +56,12 @@ export function Reveal({
 
 const container: Variants = {
   hidden: {},
-  show: (stagger: number = 0.12) => ({ transition: { staggerChildren: stagger } }),
+  show: (stagger: number = 0.08) => ({ transition: { staggerChildren: Math.min(stagger, 0.08) } }),
 };
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 36, scale: 0.96, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { duration: 0.7, ease: EASE } },
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
 };
 
 // Copiii de tip StaggerItem apar unul după altul.
@@ -89,7 +90,7 @@ export function Stagger({
 
 export function StaggerItem({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <motion.div className={className} variants={item}>
+    <motion.div data-reveal className={className} variants={item}>
       {children}
     </motion.div>
   );

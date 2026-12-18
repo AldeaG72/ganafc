@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileBar from "@/components/MobileBar";
 import { MotionProvider } from "@/components/Motion";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -12,11 +13,11 @@ const serif = Playfair_Display({ subsets: ["latin", "latin-ext"], variable: "--f
 export const metadata: Metadata = {
   metadataBase: new URL("https://ganaaccounting.ro"),
   title: {
-    default: "GANA F&A – GANA Finance and Accounting | Contabilitate și consultanță fiscală",
+    default: "Contabilitate și consultanță fiscală în București | GANA F&A",
     template: "%s | GANA F&A",
   },
   description:
-    "GANA F&A (GANA Finance and Accounting) – servicii de contabilitate, consultanță fiscală, resurse umane și salarizare pentru firme din București și din toată România. ganaaccounting.ro",
+    "Contabilitate, consultanță fiscală, HR și salarizare pentru firme și PFA-uri din București și din toată țara. Experți contabili CECCAR. Cere o ofertă gratuită.",
   openGraph: {
     type: "website",
     locale: "ro_RO",
@@ -37,11 +38,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ro" className={`${sans.variable} ${serif.variable}`}>
-      <body>
+      <body className="pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
+        {/* Fără JavaScript, conținutul animat rămâne vizibil. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <MotionProvider>
           <Header />
           <main className="overflow-x-clip">{children}</main>
           <Footer />
+          <MobileBar />
         </MotionProvider>
         <Analytics />
       </body>

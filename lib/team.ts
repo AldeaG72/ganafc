@@ -44,3 +44,13 @@ export const team: TeamMember[] = [
     ],
   },
 ];
+
+// Ancora fiecărei persoane pe pagina /echipa (ex.: „nicoleta-nae”).
+export function memberSlug(name: string) {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}

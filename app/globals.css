@@ -34,32 +34,6 @@ body {
 }
 
 /* Animații */
-@keyframes grid-pan {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 56px 56px, 56px 56px; }
-}
-.hero-grid {
-  animation: grid-pan 8s linear infinite;
-}
-
-@keyframes shine {
-  from { transform: translateX(-120%) skewX(-20deg); }
-  to { transform: translateX(220%) skewX(-20deg); }
-}
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: translateX(-120%) skewX(-20deg);
-  animation: shine 3.5s ease-in-out 2s infinite;
-}
-
 /* Animațiile de intrare din hero sunt doar CSS, ca textul să existe în HTML și fără JavaScript. */
 @keyframes word-rise {
   from { opacity: 0; transform: translateY(110%) rotate(4deg); }
@@ -67,14 +41,14 @@ body {
 }
 .word-rise {
   display: inline-block;
-  animation: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: word-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes track-in {
   from { opacity: 0; letter-spacing: 0.6em; }
   to { opacity: 1; letter-spacing: 0.25em; }
 }
 .track-in {
-  animation: track-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: track-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes fade-up {
@@ -82,10 +56,10 @@ body {
   to { opacity: 1; transform: none; }
 }
 .fade-up {
-  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-grid, .btn-shine::after, .word-rise, .track-in, .fade-up { animation: none; }
+  .word-rise, .track-in, .fade-up { animation: none; }
 }

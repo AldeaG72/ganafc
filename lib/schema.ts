@@ -29,11 +29,7 @@ export const quoteSchema = z.object({
   serviciu: z.enum(quoteOptions, {
     errorMap: () => ({ message: "Alegeți serviciul dorit." }),
   }),
-  mesaj: z
-    .string()
-    .trim()
-    .min(10, "Mesajul trebuie să aibă cel puțin 10 caractere.")
-    .max(3000, "Mesajul este prea lung."),
+  mesaj: z.string().trim().max(3000, "Mesajul este prea lung.").optional().default(""),
   gdpr: z.literal(true, {
     errorMap: () => ({ message: "Este necesar acordul pentru prelucrarea datelor." }),
   }),

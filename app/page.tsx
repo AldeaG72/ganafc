@@ -5,8 +5,11 @@ import WhyUs from "@/components/WhyUs";
 import About from "@/components/About";
 import Team from "@/components/Team";
 import Contact from "@/components/Contact";
+import HowWeWork from "@/components/HowWeWork";
+import Faq from "@/components/Faq";
+import { homeFaq } from "@/lib/faq";
 import { site, social } from "@/lib/site";
-import { team } from "@/lib/team";
+import { memberSlug, team } from "@/lib/team";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -30,19 +33,35 @@ const organization = {
     { "@type": "City", name: "București" },
     { "@type": "Country", name: "România" },
   ],
+  foundingDate: "2026-12-09",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "18:00",
+  },
+  knowsLanguage: "ro",
   sameAs: social.map((s) => s.href),
-  employee: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role.replace(" | ", ", ") })),
+  employee: team.map((m) => ({ "@type": "Person", "@id": `${site.url}/echipa#${memberSlug(m.name)}`, name: m.name, jobTitle: m.role.replace(" | ", ", ") })),
+};
+
+const faqPage = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organization, faqPage]) }} />
       <Hero />
       <Services />
       <WhyUs />
+      <HowWeWork />
       <About />
       <Team />
+      <Faq />
       <Contact />
     </>
   );
