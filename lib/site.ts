@@ -61,4 +61,11 @@ export const legalBadges: { href: string; label: string; image?: string; width: 
   },
 ];
 
-export const ceccar = { href: "https://ceccar.ro/ro/", label: "CECCAR", image: "/legal/ceccar.png" as string | undefined };
+// Sigla CECCAR apare în subsol doar după ce firma primește autorizația CECCAR:
+// completați `authorization` cu numărul autorizației și sigla se afișează automat.
+export const ceccar = {
+  href: "https://ceccar.ro/ro/",
+  label: "CECCAR",
+  image: "/legal/ceccar.png" as string | undefined,
+  authorization: "",
+};

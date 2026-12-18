@@ -122,6 +122,7 @@ export default function Footer() {
               )}
             </a>
           ))}
+          {ceccar.authorization && (
           <a
             href={ceccar.href}
             target="_blank"
@@ -138,6 +139,7 @@ export default function Footer() {
               </span>
             )}
           </a>
+          )}
         </div>
       </div>
 
