@@ -4,11 +4,11 @@ const company = {
   cui: "56015198",
   regCom: "J2026068250005",
   euid: "ROONRC.J2026068250005",
-  seat: "Str. Sg. Gheorghe Tache nr. 8, bl. B44, sc. 3, et. 4, ap. 48, camera 1, Sector 4, București",
-  // Pentru hartă și datele structurate: strada, fără detaliile de bloc/apartament.
+  seat: "Str. Sg. Gheorghe Tache nr. 8, Sector 4, București",
+  // Pe site se afișează doar strada, numărul, sectorul și orașul (fără bloc, scară, apartament).
   street: "Strada Sg. Gheorghe Tache 8",
   postalAddress: {
-    streetAddress: "Str. Sg. Gheorghe Tache nr. 8, bl. B44, sc. 3, et. 4, ap. 48",
+    streetAddress: "Str. Sg. Gheorghe Tache nr. 8",
     addressLocality: "București",
     addressRegion: "Sector 4",
     addressCountry: "RO",
