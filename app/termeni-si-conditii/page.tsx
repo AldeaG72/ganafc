@@ -26,6 +26,7 @@ export default function Termeni() {
           {c.name}
           {c.cui && `, CUI ${c.cui}`}
           {c.regCom && `, nr. Registrul Comerțului ${c.regCom}`}
+          {c.euid && `, EUID ${c.euid}`}
         </li>
         <li>Sediu: {site.address}</li>
         <li>

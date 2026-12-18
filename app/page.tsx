@@ -19,6 +19,8 @@ const organization = {
   name: site.name,
   alternateName: [site.fullName, "GANA Accounting"],
   legalName: site.company.name,
+  taxID: site.company.cui,
+  address: { "@type": "PostalAddress", ...site.company.postalAddress },
   url: site.url,
   logo: `${site.url}/logo-gana.png`,
   image: `${site.url}/opengraph-image.png`,
